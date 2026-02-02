@@ -1,1 +1,8 @@
+mon_env/
+venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+instance/
 data/knowledge_base/raw/*.pdf
