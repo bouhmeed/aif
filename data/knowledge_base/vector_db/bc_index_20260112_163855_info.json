@@ -1,0 +1,163 @@
+{
+  "index_metadata": {
+    "index_id": "bc_index_20260112_163855",
+    "creation_date": "2026-01-12T16:48:33.383993",
+    "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "total_chunks": 7898,
+    "embedding_dimension": 384,
+    "index_type": "faiss",
+    "source_files": [
+      "business_central_documentation.pdf"
+    ],
+    "statistics": {
+      "total_chunks_processed": 0,
+      "total_embeddings_generated": 7898,
+      "index_size_mb": 0,
+      "embedding_time_seconds": 576.6488587856293,
+      "business_areas_distribution": {
+        "inventory": 1393,
+        "project": 280,
+        "administration": 881,
+        "finance": 1644,
+        "sales": 1544,
+        "purchasing": 700,
+        "reporting": 637,
+        "general": 568,
+        "manufacturing": 158,
+        "human_resources": 93
+      }
+    }
+  },
+  "source_metadata": {
+    "source_pdf": "data/raw/business_central_documentation.pdf",
+    "pdf_name": "business_central_documentation.pdf",
+    "extraction_date": "2026-01-12T16:23:19.374263",
+    "backend_used": "pymupdf_improved",
+    "total_chunks": 7904,
+    "total_pages": 7917,
+    "chunking_date": "2026-01-12T16:36:30.587316",
+    "total_semantic_chunks": 7898,
+    "chunking_stats": {
+      "merged_chunks": 7898,
+      "split_chunks": 7898,
+      "semantic_clusters": 37,
+      "semantic_chunks": 7898
+    },
+    "business_areas_distribution": {
+      "inventory": 1393,
+      "project": 280,
+      "administration": 881,
+      "finance": 1644,
+      "sales": 1544,
+      "purchasing": 700,
+      "reporting": 637,
+      "general": 568,
+      "manufacturing": 158,
+      "human_resources": 93
+    },
+    "file_statistics": {
+      "total_chunks": 7898,
+      "avg_chunk_size": 1398.5427956444669,
+      "business_areas": {
+        "inventory": 1393,
+        "project": 280,
+        "administration": 881,
+        "finance": 1644,
+        "sales": 1544,
+        "purchasing": 700,
+        "reporting": 637,
+        "general": 568,
+        "manufacturing": 158,
+        "human_resources": 93
+      },
+      "chunking_strategy": "semantic_with_clustering"
+    }
+  },
+  "sample_chunks": [
+    {
+      "id": "bc_chunk_000000",
+      "text": "Parlez-nous de l’expérience de téléchargement de PDF.\nD É M A R R A G E\nBienvenue dans Business Central\nN O U V E A U T É S\nNouveautés\nE N T R A I N E M E N T\nFormation\nC O N C E P T\nRésolution des problèmes\nAide\nSécurité, confidentialité, conformité\nDécouvrir l’infrastructure de Business Central\nOnline\nMigration des données locales en ligne\nEssayer/acheter\nEssayer Business Central Online gratuitement\nAcheter Business Central Online\nAjouter des extensions pour plus de fonctionnalités\nDécouvrez comment tirer le meilleur parti de Dynamics 365 Business Central avec une formation,\ndes documents et des vidéos couvrant les fonctionnalités du produit ainsi que des articles de\nprocédure. Découvrez comment utiliser Business Central pour gérer, adapter et rationaliser les\nopérations telles que les finances, la fabrication, les ventes, et bien plus, dans votre petite ou\nmoyenne entreprise.",
+      "pages": [
+        1
+      ],
+      "page_start": 1,
+      "page_end": 1,
+      "section_title": "Mise en œuvre",
+      "business_area": "inventory",
+      "subtopic": "setup",
+      "parent_section": null,
+      "char_count": 891,
+      "word_count": 146,
+      "source_file": "business_central_documentation.pdf",
+      "doc_hash": "4a80393e8b6d0605d8e02459ee6c03bf"
+    },
+    {
+      "id": "bc_chunk_000001",
+      "text": "Configuration\nSociétés\nFonctionnalités d’entreprise\nFlux de travail\nIntégrer à d’autres produits\nVue d’ensemble\nPower Automate\nPower BI\nGénéral\nFeuilles comptabilité\nFiles d’attente des travaux\nDocuments entrants\nFinance\nVue d’ensemble\nAnalyses financières\nGestion des fournisseurs\nVentes\nVue d’ensemble\nAnalyse vente\nFacturation des ventes\nUtiliser la facturation de l’abonnement\nAchats\nVue d’ensemble\nAnalyse des achats\nEnregistrement des achats\nStock\nVue d’ensemble\nAnalyse du stock\nEnregistrement d’articles\nGestion d’entrepôt\nVue d’ensemble\nÉtats d’entrepôt\nPrélèvement des articles avec les prélèvements\nstock\nMagasin en ligne avec Shopify\nDémarrage\nSynchronisation des clients avec Shopify\nSynchronisation et exécution des commandes vente\navec Shopify\nImmobilisations\nVue d’ensemble\nAnalyse des immobilisations\nAcquisition des immobilisations\nPlanification\nGestion nomenclature d’assemblage",
+      "pages": [
+        2
+      ],
+      "page_start": 2,
+      "page_end": 2,
+      "section_title": "Faites des affaires",
+      "business_area": "inventory",
+      "subtopic": "content",
+      "parent_section": null,
+      "char_count": 897,
+      "word_count": 109,
+      "source_file": "business_central_documentation.pdf",
+      "doc_hash": "4a80393e8b6d0605d8e02459ee6c03bf"
+    },
+    {
+      "id": "bc_chunk_000002",
+      "text": "Vue d’ensemble\nExécution d’une planification complète, d’une MPS\nou d’une MRP\nCréation d’une prévision\nVue d’ensemble\nÉtats d’assemblage\nÉtablissement d’un devis de vente de type\nAssembler pour commande\nFabrication\nVue d’ensemble\nAnalyse de la fabrication\nCréation d’ordres de fabrication\nGestion de projets\nVue d’ensemble\nAnalyse de la gestion de projets\nCréation de projets\nGestion des services\nVue d’ensemble\nPlanification\nExécution des contrats de service\nGestion des relations\nVue d’ensemble\nContacts\nSegments\nRessources humaines\nVue d’ensemble\nEnregistrement des employés\nGestion de l’indisponibilité des employés\nFonctionnalité locale\nVue d’ensemble\nDisponibilité internationale de Dynamics 365\nDéveloppement pour la localisation\nCopilot\nAnalyse des données de liste\nConversation instantanée avec Copilot\nPlus...\nParamètres d’espace de travail\nLangue, région, horaires de travail, fuseau horaire,\netc.\nChangement d’entreprise ou d’environnement\nPersonnaliser les pages\nCollaboration et partage\nVue d’ensemble\nPartage des données dans les chats et les canaux\nTeams\nBI, création de rapports et analyse de\ndonnées\nPrésentation des analyses\nÉtats Power BI intégrés",
+      "pages": [
+        3
+      ],
+      "page_start": 3,
+      "page_end": 3,
+      "section_title": "Soyez productif",
+      "business_area": "project",
+      "subtopic": "content",
+      "parent_section": null,
+      "char_count": 1167,
+      "word_count": 156,
+      "source_file": "business_central_documentation.pdf",
+      "doc_hash": "4a80393e8b6d0605d8e02459ee6c03bf"
+    },
+    {
+      "id": "bc_chunk_000003",
+      "text": "Partage des fichiers dans OneDrive\nAnalyser vos données\nFonctionnalités de Copilot et\nd’assistant\nConfiguration des fonctionnalités de Copilot et\nd’assistant\nDévelopper Copilot dans Business Central\nFonctionnalités et FAQ sur l’IA responsable\nGérer l’accès utilisateur\nCréer des utilisateurs\nAffecter des autorisations aux utilisateurs et aux\ngroupes\nAccès avec des licences Microsoft 365\nGérer les environnements\nVue d’ensemble\nCréer des environnements\nGérer les mises à jour\nGestion du stockage des données\nCompression des données ou suppression des\ndocuments\nArchivage des données\nRéduction des données stockées dans les bases de\ndonnées\nSurveillance des opérations et des\nchangements\nAudit des changements\nVue d’ensemble de la télémétrie\nActivation de la télémétrie\nPersonnalisation et extension (admin)\nVue d’ensemble\nPersonnalisation des pages pour les profils\nActivation des nouvelles fonctionnalités à l’avance\nDéveloppement dans AL\nVue d’ensemble\nDéveloppement pour AppSource\nRéférence du langage AL\nDéveloppement pour l’intégration\nServices web (OData, SOAP)\nConnect Apps\nAPI Business Central",
+      "pages": [
+        4
+      ],
+      "page_start": 4,
+      "page_end": 4,
+      "section_title": "Administrer et développer",
+      "business_area": "administration",
+      "subtopic": "content",
+      "parent_section": null,
+      "char_count": 1102,
+      "word_count": 148,
+      "source_file": "business_central_documentation.pdf",
+      "doc_hash": "4a80393e8b6d0605d8e02459ee6c03bf"
+    },
+    {
+      "id": "bc_chunk_000004",
+      "text": "08/07/2025\nBusiness Central est une solution de gestion d’entreprise pour les PME qui automatise et\nsimplifie les processus entreprise et vous aide à gérer votre entreprise. Hautement adaptable et\nriche en fonctionnalités, Business Central permet aux entreprises de gérer leurs activités, y\ncompris la finance, la fabrication, l’expédition, la gestion de projets, les services, etc. Celles-ci\npeuvent facilement ajouter des fonctionnalités adaptées aux types d’opérations exécutés et\npersonnalisées pour une prise en charge des secteurs hautement spécialisés. Business Central\nest rapide à mettre en œuvre, facile à configurer et la simplicité guide les innovations dans la\nconception du produit, le développement, l’implémentation et la convivialité.\nSi vous avez déjà Business Central, connectez-vous à https://businesscentral.dynamics.com\n.\nAutrement, obtenez la vue d’ensemble\n, faites la visite guidée\n, puis apprenez à démarrer\nune évaluation gratuite. Consultez les articles de démarrage rapide pour vous familiariser avec\nBusiness Central. Pour plus d’informations sur l’intégration dans Business Central, voir Se\npréparer aux activités commerciales.\nBusiness Central fournit des fonctionnalités pour les processus métier typiques, principalement\ndans les services de gros et professionnels. Toutefois, il prend en charge des processus plus\ncomplexes, comme l’assemblage, la fabrication, la maintenance et la gestion d’entrepôt\nsuggérée. Des configurations standard pour la plupart des processus entreprise intégrées, mais\nvous pouvez les personnaliser pour l’adapter aux besoins de votre activité.\nCommencez peut-être par un bref tour d’horizon de certaines des fonctionnalités clés de la\ngestion des finances.\nPour...\nVous allez en apprendre\ndavantage ici...\nEffectuer et collecter des paiements, gérer votre trésorerie, échelonner des\nFinances\nhttps://learn-video.azurefd.net/vod/player?id=2887ddfe-3d46-47b3-8308-\n9715457ef939&locale=fr-fr&embedUrl=%2Fdynamics365%2Fbusiness-\ncentral%2Fwelcome\nﾉ\nAgrandir le tableau",
+      "pages": [
+        5
+      ],
+      "page_start": 5,
+      "page_end": 5,
+      "section_title": "Bienvenue dans Microsoft Dynamics 365",
+      "business_area": "finance",
+      "subtopic": "content",
+      "parent_section": null,
+      "char_count": 2027,
+      "word_count": 261,
+      "source_file": "business_central_documentation.pdf",
+      "doc_hash": "4a80393e8b6d0605d8e02459ee6c03bf"
+    }
+  ]
+}

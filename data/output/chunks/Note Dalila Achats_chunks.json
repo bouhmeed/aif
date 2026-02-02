@@ -1,0 +1,515 @@
+[
+  {
+    "text": "De : Lara Müller <lara.muller@almakom.ch> Envoyé : mercredi 10 septembre 2025 18:04",
+    "chunk_id": "2ecf43daf28fc473",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 0,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "À : Darine SAMMOUD <darine.sammoud@almakom.ch>; Marco Pereira <marco.pereira@almakom.ch>; Youssef HAFSI <youssef.hafsi@almakom.ch>",
+    "chunk_id": "6e21718cf3fcf2e4",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 1,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "Objet : Almatech - Notes Atelier Achat Julie",
+    "chunk_id": "f6132de8f72a9e64",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 2,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "Responsable Achats et Logistique Atelier à prévoir",
+    "chunk_id": "cff58ded61eee28f",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 3,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tAtelier sur la stratégie de migration à organiser pour discuter de l’historique.",
+    "chunk_id": "8283fe71d75373f8",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 4,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "Processus d'achat – du besoin à la facturation Types de besoins :",
+    "chunk_id": "3fb98c57783b6dec",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 5,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tBesoins projet : composants ou multitude de composants, licences.",
+    "chunk_id": "f4e84c167882806d",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 6,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tBesoins hors projet : équipement de bureau.",
+    "chunk_id": "796e414754fb7974",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 7,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "Achat possible : pièces standards ou sur mesure. Devis et commande",
+    "chunk_id": "be1f8d2489a26f52",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 8,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tUn devis est demandé avant de passer à la commande.",
+    "chunk_id": "7cc43cfc0150437d",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 9,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tTypes de commandes : article ou prestation.",
+    "chunk_id": "9521cb44b682d3b1",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 10,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tApprobation actuelle : verbale, au feeling → Objectif : mettre en place un flux d'approbation formalisé.",
+    "chunk_id": "1f9df71ca1bc7fde",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 11,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "Fonctionnalités souhaitées dans le système (actuellement inexistantes) :",
+    "chunk_id": "c33b52dea8c2fad4",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 12,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tSuivi de la confirmation de commande fournisseur.",
+    "chunk_id": "66fd07b1352aeaff",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 13,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tDate de livraison renseignée dans le système.",
+    "chunk_id": "66bd8ad829f0af58",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 14,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tIntégration des coûts de transport lié à la commande.",
+    "chunk_id": "802d2b603ea3f369",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 15,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tDiscussion à prévoir avec la comptabilité concernant la gestion des frais de transport.",
+    "chunk_id": "281b39bc2d471131",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 16,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLa livraison arrive physiquement au bureau de l’EPFL, puis est envoyée à l’atelier.",
+    "chunk_id": "cb4e570569297ac2",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 17,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tActuellement, pas de visibilité sur le statut de livraison.",
+    "chunk_id": "569bcad3b4951af5",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 18,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tPas d’inspection systématique à la réception.",
+    "chunk_id": "ff6e957b510b7c66",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 19,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tChaque colis reçu est pris en photo.",
+    "chunk_id": "09702efe913a096f",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 20,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLorsqu’un colis arrive, il n’est pas toujours clair à qui il est destiné.",
+    "chunk_id": "d16c57d33d892a80",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 21,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLe Chef de Projet (CP) donne l’instruction de faire un contrôle qualité léger ou approfondi.",
+    "chunk_id": "dfa9d27edf991c42",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 22,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tL’ingénieur ou le CP discute directement avec le fournisseur en cas de non-conformité.",
+    "chunk_id": "fffa7d2ac9324ba7",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 23,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tPossibilités : refaire la pièce, émettre un avoir, retour de marchandise, etc., selon l’accord trouvé.",
+    "chunk_id": "854c98fd75adeec9",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 24,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tFacture non payée tant que la non-conformité n’est pas résolue.",
+    "chunk_id": "2c8923d22901ce87",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 25,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tCertains fournisseurs demandent des acomptes.",
+    "chunk_id": "1901e1d7ced2a3b2",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 26,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tÀ la réception, l’atelier scanne les documents avec la pièce pour assurer la traçabilité.",
+    "chunk_id": "8688254f1fe755ad",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 27,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tToutes les pièces VOL sont livrées avec des certificats.",
+    "chunk_id": "30a28f9cf2f02838",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 28,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLieux de stockage :",
+    "chunk_id": "a18a70c84aeeed18",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 29,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tEPFL o\tPayerne o\tPlusieurs autres sites éventuels Référentiel fournisseur",
+    "chunk_id": "de410b2517aadd47",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 30,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tSuivi des lead times fournisseurs.",
+    "chunk_id": "1abfed70f0cdbee1",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 31,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tPrise en compte des différents plannings :",
+    "chunk_id": "8fe1ccd81e654d8e",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 32,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tPlanning fournisseur o\tPlanning transport o\tPlanning Almatech → pour calculer la prochaine date possible de livraison.",
+    "chunk_id": "ccfe4d1be4de04dd",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 33,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tClassification des produits :",
+    "chunk_id": "61d40a08eb7dd92e",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 34,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tFournisseurs organisés par spécialité. o\tVolonté de reprendre la classification fournisseurs dans le référentiel. Devis (Quote)",
+    "chunk_id": "d41fda91ac48c43d",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 35,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tNuméro de projet obligatoire sur le devis pour lier la commande au projet.",
+    "chunk_id": "f9b7a5915fff99c1",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 36,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tDocumentation à joindre à la demande de devis.",
+    "chunk_id": "44fbb8b28639dc11",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 37,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tUtilisation des champs :",
+    "chunk_id": "197fcb8516041eb0",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 38,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tDue Date o\tRequested Receipt Date Commande (Make Order)",
+    "chunk_id": "99541e9151724257",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 39,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLe devis est lié à la commande.",
+    "chunk_id": "baf022496594a968",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 40,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tGestion des Incoterms :",
+    "chunk_id": "f86a8d7963c4711b",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 41,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tUtilisation du champ Shipment Method Code. o\tLorsqu’un Incoterm est renseigné, la ville doit être précisée.",
+    "chunk_id": "9034a5ba41358a72",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 42,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tPartie shipping à détailler ultérieurement.",
+    "chunk_id": "4b50aaca9fa502ab",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 43,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tNuméro de projet et tâches projet à renseigner sur les lignes pour permettre la consommation sur le projet.",
+    "chunk_id": "6535baa3050cf478",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 44,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tFonction simple de réception non utilisée.",
+    "chunk_id": "36391c310fea8855",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 45,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tUtilisation du Warehouse Receipt avec visibilité sur :",
+    "chunk_id": "f3e4f77684f94fba",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 46,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tRéférence o\tQuantité o\tRattachement à la commande Contrôle qualité",
+    "chunk_id": "0aa17abb2d9bcd29",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 47,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tCréation d’un document de contrôle qualité :",
+    "chunk_id": "d8e8ad12a15a05fb",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 48,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tAvec rattachement de photos. o\tTracking lot et série. o\tLorsque le responsable qualité valide, la réception est validée.",
+    "chunk_id": "3f54d2afc1c84395",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 49,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tPossibilité de réceptionner sans contrôle qualité immédiat, puis de réaliser le contrôle plus tard au niveau des séries/lots.",
+    "chunk_id": "ec9ae3fdb16f6b1d",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 50,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tGestion des statuts pour bloquer la facture en comptabilité si la qualité n’est pas validée.",
+    "chunk_id": "64f328f1a9a90a37",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 51,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tÀ définir avec le responsable qualité :",
+    "chunk_id": "0eee22e209997717",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 52,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tLe processus détaillé d’inspection. o\tTypes de documents d’inspection : \t1 document par série \t1 document par lot \t1 document par commande (s’il n’y a pas de série ou lot). Projet",
+    "chunk_id": "2303fd5bb4e9504f",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 53,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tLignes budget : champs pour remonter le coût budgété ou le montant réel dans la commande.",
+    "chunk_id": "b0218faf5e9c019c",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 54,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "•\tDates de planification dans les lignes projet :",
+    "chunk_id": "9058efa387a423c6",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 55,
+      "total_chunks": 57
+    }
+  },
+  {
+    "text": "o\tSi correctes, elles peuvent être utilisées dans le calcul des besoins.",
+    "chunk_id": "18efbeb89bc3a66b",
+    "metadata": {
+      "source_file": "Note Dalila Achats.txt",
+      "chunk_index": 56,
+      "total_chunks": 57
+    }
+  }
+]

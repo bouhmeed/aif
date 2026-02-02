@@ -1,0 +1,539 @@
+"""
+FAD Generator – Version Simplifiée
+- Interface Gradio simple
+- Génération de document Word
+- Téléchargement direct
+"""
+# ----------------------------
+# generate_fad.py
+# ----------------------------
+import os
+import sys
+import re
+import json
+import hashlib
+from datetime import datetime
+from pathlib import Path
+import gradio as gr
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+# ----------------------------
+# Dépendances
+# ----------------------------
+try:
+    from dotenv import load_dotenv
+    from langchain_groq import ChatGroq
+except ImportError as e:
+    print(f"❌ Dépendance manquante : {e}")
+    print("Installez avec : pip install python-dotenv langchain-groq python-docx")
+    sys.exit(1)
+
+# ----------------------------
+# Configuration
+# ----------------------------
+load_dotenv()
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    raise ValueError("❌ GROQ_API_KEY manquante dans .env")
+
+BASE_DIR = Path(".")
+DATA_DIR = BASE_DIR / "data"
+NOTES_RAW_DIR = DATA_DIR / "notes_raw"
+TEMPLATES_DIR = DATA_DIR / "templates"
+OUTPUT_DIR = DATA_DIR / "output"
+FAD_OUTPUT_DIR = OUTPUT_DIR / "fad_generated"
+
+for d in [NOTES_RAW_DIR, TEMPLATES_DIR, FAD_OUTPUT_DIR]:
+    d.mkdir(parents=True, exist_ok=True)
+
+CACHE_FILE = OUTPUT_DIR / "pipeline_cache.json"
+
+# ----------------------------
+# Mots-clés par section
+# ----------------------------
+SECTION_KEYWORDS = {
+    "Contexte et hypothèses": ["objectif", "besoin", "hypothèse", "situation", "problème", "client", "but", "finalité"],
+    "Principales règles de gestion": ["règle", "doit", "valide", "condition", "workflow", "contrôle", "exige", "oblige", "interdit"],
+    "Documents et statistiques": ["document", "rapport", "état", "KPI", "écran", "fiche", "journal", "tableau", "dashboard"],
+    "Volume des données": ["volume", "nombre", "fréquence", "transaction", "ligne", "par jour", "mensuel", "annuel", "pic", "charge"],
+    "Écarts critiques et interfaces": ["écart", "bloque", "manque", "interface", "API", "non pris en charge", "limitation", "risque", "incompatibilité"]
+}
+
+# ----------------------------
+# Température par section
+# ----------------------------
+TEMPERATURE_MAP = {
+    "Contexte et hypothèses": 0.4,
+    "Principales règles de gestion": 0.2,
+    "Documents et statistiques": 0.3,
+    "Volume des données": 0.5,
+    "Écarts critiques et interfaces": 0.4
+}
+
+# ----------------------------
+# Pipeline utilities
+# ----------------------------
+def run_pipeline_step(module_name, func_name, *args, **kwargs):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(module_name, f"src/{module_name}.py")
+    if not spec or not os.path.exists(spec.origin):
+        raise FileNotFoundError(f"Module {module_name} introuvable.")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return getattr(module, func_name)(*args, **kwargs)
+
+def get_files_hash(directory):
+    if not os.path.exists(directory):
+        return ""
+    hashes = []
+    for root, _, files in os.walk(directory):
+        for f in sorted(files):
+            with open(os.path.join(root, f), "rb") as file:
+                hashes.append(hashlib.md5(file.read()).hexdigest())
+    return hashlib.md5("".join(sorted(hashes)).encode()).hexdigest()
+
+def should_rebuild_step(step_name, current_hash):
+    if not CACHE_FILE.exists():
+        return True
+    with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        cache = json.load(f)
+    return cache.get(step_name) != current_hash
+
+def update_cache(step_name, hash_value):
+    cache = {} if not CACHE_FILE.exists() else json.load(CACHE_FILE.open("r", encoding="utf-8"))
+    cache[step_name] = hash_value
+    CACHE_FILE.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+
+def ensure_pipeline_uptodate():
+    notes_hash = get_files_hash(NOTES_RAW_DIR)
+    if should_rebuild_step("extraction", notes_hash):
+        run_pipeline_step("extract_text", "main")
+        update_cache("extraction", notes_hash)
+    else:
+        print("✅ Extraction à jour.")
+
+    extracted_hash = get_files_hash(OUTPUT_DIR / "extracted")
+    if should_rebuild_step("chunking", extracted_hash):
+        run_pipeline_step("chunk_text", "main")
+        update_cache("chunking", extracted_hash)
+    else:
+        print("✅ Chunking à jour.")
+
+# ----------------------------
+# Post-traitement qualité
+# ----------------------------
+def is_quality_response(content: str, section_title: str) -> bool:
+    if "[INFORMATION MANQUANTE]" in content:
+        return True
+    if len(content.split()) < 8:
+        return False
+    lower = content.lower()
+    if section_title == "Principales règles de gestion":
+        return any(w in lower for w in ["doit", "ne peut pas", "exige", "valide", "oblige", "interdit"])
+    if section_title == "Volume des données":
+        return any(c.isdigit() for c in content) or any(k in lower for k in ["volume", "nombre", "fréquence", "par jour", "mois", "année"])
+    if section_title == "Écarts critiques et interfaces":
+        return any(e in lower for e in ["écart", "bloque", "manque", "non pris en charge", "risque", "interface"])
+    if section_title == "Documents et statistiques":
+        return any(d in lower for d in ["document", "rapport", "état", "fiche", "journal", "écran", "KPI"])
+    return True
+
+# ----------------------------
+# Génération avec instruction EXACTE du template
+# ----------------------------
+def generate_section_content(process_title, section_id, section_title, instruction, all_text):
+    if not all_text.strip():
+        return "[INFORMATION MANQUANTE]"
+
+    keywords = SECTION_KEYWORDS.get(section_title, [])
+    context_text = all_text
+
+    if keywords:
+        lines = all_text.split('\n')
+        filtered_lines = [line for line in lines if any(kw in line.lower() for kw in keywords)]
+        filtered_text = "\n".join(filtered_lines).strip()
+        if filtered_text:
+            context_text = filtered_text
+        else:
+            context_text = all_text[:6000]
+
+    MAX_CONTEXT_CHARS = 10000
+    if len(context_text) > MAX_CONTEXT_CHARS:
+        context_text = context_text[:MAX_CONTEXT_CHARS]
+        last_period = context_text.rfind('. ')
+        if last_period > MAX_CONTEXT_CHARS - 200:
+            context_text = context_text[:last_period + 1] + "\n… [TEXTE TRONQUÉ]"
+
+    exact_instruction = instruction.strip() or "Aucune instruction spécifique fournie."
+
+    prompt = f"""Tu es un consultant senior certifié Microsoft Dynamics 365 Business Central.
+Rédige la section demandée EN RESPECTANT STRICTEMENT CES RÈGLES :
+- Utilise UNIQUEMENT les informations présentes dans les notes sources.
+- NE JAMAIS inventer, supposer, extrapoler ou généraliser.
+- Si l'information n'est pas explicitement mentionnée → écris "[INFORMATION MANQUANTE]".
+- Commence par un verbe d'action ou un nom concret.
+- Mentionne les objets BC exacts : "fiche article", "journal des achats", "workflow validation", etc.
+- Évite les tournures passives.
+
+Section :
+- Processus : {process_title}
+- Section : {section_id}. {section_title}
+- Instructions exactes du template client :
+"""
+    prompt += '"""' + exact_instruction + '"""'
+
+    prompt += f"""
+
+=== NOTES SOURCES (à utiliser exclusivement) ===
+{context_text}
+=== FIN DES NOTES ===
+
+Consignes finales :
+1. Rédige directement le contenu (pas d'introduction, pas de titre).
+2. Maximum 300 mots.
+3. Si aucune info pertinente → "[INFORMATION MANQUANTE]".
+
+Réponse :"""
+
+    temperature = TEMPERATURE_MAP.get(section_title, 0.3)
+
+    try:
+        llm = ChatGroq(model="llama-3.1-8b-instant", temperature=temperature, groq_api_key=GROQ_API_KEY)
+        response = llm.invoke(prompt).content.strip()
+        if response.lower().startswith("réponse :"):
+            response = response[len("Réponse :"):].strip()
+        if not response or not is_quality_response(response, section_title):
+            return "[INFORMATION MANQUANTE]"
+        return response
+    except Exception as e:
+        return f"[ERREUR : {str(e)}]"
+
+# ----------------------------
+# Parsing du template
+# ----------------------------
+def load_template(template_path):
+    with open(template_path, "r", encoding="utf-8") as f:
+        return f.readlines()
+
+def parse_template_hierarchical(template_lines):
+    processes = []
+    current_process = None
+    current_section = None
+
+    for line in template_lines:
+        stripped = line.strip()
+        if not stripped or "À compléter par Almatech" in line:
+            continue
+
+        proc_match = re.match(r'^(\d+)\.\s+(.+)', stripped)
+        if proc_match:
+            if current_process:
+                if current_section:
+                    current_process["sections"].append(current_section)
+                processes.append(current_process)
+            current_process = {
+                "process_id": proc_match.group(1),
+                "process_title": proc_match.group(2).strip(),
+                "sections": []
+            }
+            current_section = None
+            continue
+
+        sub_match = re.match(r'^(\d+\.\d+)\.\s*(.+)', stripped)
+        if sub_match and current_process:
+            if current_section:
+                current_process["sections"].append(current_section)
+            current_section = {
+                "id": sub_match.group(1),
+                "title": sub_match.group(2).strip(),
+                "instruction": ""
+            }
+            continue
+
+        if current_section and stripped:
+            current_section["instruction"] += line.rstrip() + "\n"
+
+    if current_section and current_process:
+        current_process["sections"].append(current_section)
+    if current_process:
+        processes.append(current_process)
+
+    for proc in processes:
+        for sec in proc["sections"]:
+            sec["instruction"] = sec["instruction"].strip()
+
+    return processes
+
+# ----------------------------
+# Création du document Word
+# ----------------------------
+def normalize_heading(text: str) -> str:
+    """Normalise un titre pour le matching."""
+    if not text: 
+        return ""
+    text = re.sub(r'^(\d+\.\d+)\.*\s*', r'\1 ', text)
+    return re.sub(r'\s+', ' ', text).strip().lower()
+
+def update_docx(template_path, output_path, sections_filled):
+    """Crée le document Word final à partir du template."""
+    doc = Document(template_path)
+    
+    # Préparer les sections à insérer
+    sections_dict = {normalize_heading(f"{section_id}. {title}"): content 
+                    for section_id, title, content in sections_filled}
+    
+    # Parcourir les paragraphes du template
+    i = 0
+    while i < len(doc.paragraphs):
+        para = doc.paragraphs[i]
+        key = normalize_heading(para.text)
+        
+        if key in sections_dict:
+            # Si on trouve une section à remplir
+            if i + 1 < len(doc.paragraphs):
+                # Remplace le paragraphe suivant
+                doc.paragraphs[i + 1].text = sections_dict[key]
+                doc.paragraphs[i + 1].alignment = WD_ALIGN_PARAGRAPH.LEFT
+            else:
+                # Ajoute un nouveau paragraphe si nécessaire
+                p = doc.add_paragraph(sections_dict[key])
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            
+            # Supprime la section du dict pour éviter les doublons
+            del sections_dict[key]
+        
+        i += 1
+    
+    # Sauvegarde le document
+    doc.save(output_path)
+    return output_path
+
+# ----------------------------
+# Isolation et Gradio
+# ----------------------------
+def isolate_files(selected_notes):
+    """Isole les fichiers sélectionnés pour le traitement."""
+    all_files = [f.name for f in NOTES_RAW_DIR.iterdir() if f.is_file()]
+    temp_backup = NOTES_RAW_DIR / ".temp_backup"
+    temp_backup.mkdir(exist_ok=True)
+    
+    for f in all_files:
+        if f not in selected_notes:
+            (NOTES_RAW_DIR / f).rename(temp_backup / f)
+    
+    return temp_backup
+
+def restore_files(temp_backup):
+    """Restore les fichiers après traitement."""
+    if temp_backup.exists():
+        for f in temp_backup.iterdir():
+            f.rename(NOTES_RAW_DIR / f.name)
+        temp_backup.rmdir()
+
+def get_note_files():
+    """Liste les fichiers de notes disponibles."""
+    return [f.name for f in NOTES_RAW_DIR.iterdir() if f.is_file()]
+
+def get_template_files(ext):
+    """Liste les fichiers template disponibles."""
+    return [f.name for f in TEMPLATES_DIR.iterdir() if f.suffix == ext]
+
+
+# ----------------------------
+# Fonction principale de génération
+# ----------------------------
+def run_fad_generation(selected_notes, template_txt, template_docx, progress=gr.Progress()):
+    """Génère la FAD à partir des notes sélectionnées."""
+    
+    if not selected_notes:
+        return "❌ Veuillez sélectionner au moins une note.", None
+    
+    if not template_txt or not template_docx:
+        return "❌ Veuillez sélectionner les deux templates (TXT et DOCX).", None
+    
+    try:
+        # 1. Isolation des fichiers sélectionnés
+        temp_backup = isolate_files(selected_notes)
+        
+        # Chemins des templates
+        TEMPLATE_PATH = TEMPLATES_DIR / template_txt
+        WORD_TEMPLATE_PATH = TEMPLATES_DIR / template_docx
+        
+        # 2. Mise à jour du pipeline
+        progress(0.1, "Vérification du pipeline...")
+        ensure_pipeline_uptodate()
+        
+        # 3. Chargement du texte extrait
+        progress(0.2, "Chargement des notes...")
+        extracted_dir = OUTPUT_DIR / "extracted"
+        all_text_cache = ""
+        
+        for f in extracted_dir.glob("*.txt"):
+            all_text_cache += f.read_text(encoding="utf-8") + "\n\n"
+        
+        if not all_text_cache.strip():
+            restore_files(temp_backup)
+            return "❌ Aucun texte n'a été extrait des notes.", None
+        
+        # 4. Parsing du template
+        progress(0.3, "Analyse du template...")
+        template_lines = load_template(TEMPLATE_PATH)
+        processes = parse_template_hierarchical(template_lines)
+        
+        # 5. Génération des sections
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        sections_filled = []
+        total = sum(len(p["sections"]) for p in processes)
+        current = 0
+        
+        for proc in processes:
+            for sec in proc["sections"]:
+                current += 1
+                progress(0.4 + 0.5 * current / total, 
+                        f"Génération section {current}/{total}: {sec['title'][:30]}...")
+                
+                content = generate_section_content(
+                    proc["process_title"], 
+                    sec["id"], 
+                    sec["title"], 
+                    sec["instruction"], 
+                    all_text_cache
+                )
+                sections_filled.append((sec["id"], sec["title"], content))
+        
+        # 6. Création du document Word
+        progress(0.9, "Création du document Word...")
+        docx_path = FAD_OUTPUT_DIR / f"fad_{timestamp}.docx"
+        update_docx(WORD_TEMPLATE_PATH, docx_path, sections_filled)
+        
+        # 7. Restauration des fichiers
+        restore_files(temp_backup)
+        
+        # 8. Préparation du message de succès
+        sections_with_content = [s for s in sections_filled if s[2] != "[INFORMATION MANQUANTE]"]
+        completion_rate = len(sections_with_content) / len(sections_filled) * 100
+        
+        message = (
+            f"✅ FAD GÉNÉRÉE AVEC SUCCÈS !\n\n"
+            f"📊 **Statistiques :**\n"
+            f"• 📄 Sections générées : {len(sections_with_content)}/{len(sections_filled)}\n"
+            f"• 📈 Taux de complétion : {completion_rate:.1f}%\n"
+            f"• 💾 Fichier : `{docx_path.name}`\n\n"
+            f"📥 **Téléchargez le document ci-dessous**\n"
+        )
+        
+        # 🔥 CORRECTION IMPORTANTE : Convertir WindowsPath en string
+        return message, str(docx_path)  # <-- CHANGER ICI
+        
+    except Exception as e:
+        # Restauration en cas d'erreur
+        if 'temp_backup' in locals():
+            restore_files(temp_backup)
+        
+        error_msg = f"❌ Erreur lors de la génération : {str(e)}"
+        print(error_msg)  # Log pour le débogage
+        return error_msg, None
+def run_clean_pipeline():
+    """Nettoie le pipeline."""
+    try:
+        result = run_pipeline_step("clean_pipeline", "main")
+        return result if isinstance(result, str) else "✅ Pipeline nettoyé."
+    except Exception as e:
+        return f"❌ Erreur nettoyage : {str(e)}"
+
+# ----------------------------
+# Interface Gradio simplifiée
+# ----------------------------
+with gr.Blocks(title="FAD Generator – Version Simplifiée", theme=gr.themes.Soft()) as demo:
+    
+    # Titre et description
+    gr.Markdown("# 🚀 FAD Generator")
+    gr.Markdown("Générez automatiquement des Fiches d'Aide à la Décision à partir de vos notes")
+    
+    with gr.Row():
+        # Colonne de gauche : Sélections
+        with gr.Column(scale=1):
+            gr.Markdown("### 📋 Sélection des fichiers")
+            
+            # Sélection des notes
+            notes = gr.CheckboxGroup(
+                choices=get_note_files(),
+                label="📂 Notes brutes à utiliser",
+                info="Sélectionnez les fichiers de notes pour la génération"
+            )
+            
+            # Sélection des templates
+            txt_tmpl = gr.Dropdown(
+                choices=get_template_files(".txt"),
+                label="📄 Template TXT (structure)",
+                info="Fichier texte définissant la structure"
+            )
+            
+            docx_tmpl = gr.Dropdown(
+                choices=get_template_files(".docx"),
+                label="📄 Template DOCX (mise en page)",
+                info="Document Word pour la mise en forme"
+            )
+            
+            # Boutons d'action
+            with gr.Row():
+                gen_btn = gr.Button(
+                    "🚀 Générer la FAD",
+                    variant="primary",
+                    size="lg",
+                    scale=2
+                )
+                clean_btn = gr.Button(
+                    "🧹 Nettoyer",
+                    variant="secondary",
+                    scale=1
+                )
+            
+            # Bouton de rafraîchissement
+            refresh_btn = gr.Button("🔄 Actualiser la liste", size="sm")
+        
+        # Colonne de droite : Résultats
+        with gr.Column(scale=1):
+            gr.Markdown("### 📊 Résultats")
+            
+            # Message de statut
+            out_msg = gr.Markdown(
+                "👋 Sélectionnez vos fichiers et cliquez sur 'Générer'"
+            )
+            
+            # Fichier à télécharger
+            out_file = gr.File(
+                label="📥 Télécharger la FAD générée",
+                file_types=[".docx"],
+                interactive=False
+            )
+    
+    # Fonction de rafraîchissement
+    def refresh():
+        return (
+            gr.update(choices=get_note_files()),
+            gr.update(choices=get_template_files(".txt")),
+            gr.update(choices=get_template_files(".docx"))
+        )
+    
+    # Connexions des boutons
+    refresh_btn.click(refresh, None, [notes, txt_tmpl, docx_tmpl])
+    gen_btn.click(run_fad_generation, [notes, txt_tmpl, docx_tmpl], [out_msg, out_file])
+    clean_btn.click(run_clean_pipeline, [], [out_msg])
+
+# ----------------------------
+# Lancement de l'application
+# ----------------------------
+if __name__ == "__main__":
+    print("🚀 Lancement du FAD Generator (Version Simplifiée)")
+    print(f"📁 Notes disponibles : {len(get_note_files())}")
+    print(f"📁 Templates disponibles : {len(get_template_files('.txt'))} TXT, {len(get_template_files('.docx'))} DOCX")
+    
+    demo.launch(
+        inbrowser=True,
+        server_name="0.0.0.0",
+        server_port=7860,
+        share=False
+    )

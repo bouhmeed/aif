@@ -1,0 +1,119 @@
+[
+  {
+    "text": "Atelier Achats Présentation du processus 3 types d'achats: offres (devis) projets (demande d'achat) achats génériques société (licences, ordinateurs...)",
+    "chunk_id": "54a809d64dcd5de3",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 0,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Achats mutualisés multi-projet Deux options: “industrielle” (pas en place chez Almatech):besoin de stock mini > proposition de commande > livraison > ponction projet “spécifique” : besoins projets (anticipés ou constatés) > achat au niveau de chaque projet “spécifique optimisée”: conception détaillée poussant à lusage de pièces standard + consommation des pièces standard du stock complété par achat des pièces nécessaires au-delà du stock",
+    "chunk_id": "17f7e41fed50632c",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 1,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Réception des pièces: processus de réception à revoir : difficulté de savoir ou (physiquement) est le colis. Puis processus de “incoming” : contrôle et réception de la livraison (avec photos du colis non ouvert, puis colis ouvert avec les pièces). Les instructions d”incoming” sont données par le chef de projet.",
+    "chunk_id": "0077396232cbe1fc",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 2,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Problématique si paiement en avance. Gestiou des certificats par la Qualité Contrôle. ILn'y a pas nécessairement le besoin d'avoir les certificats pour toutes les pièces, cela dépend du projet (si pièce de vol ou non)",
+    "chunk_id": "74f42a6cd5d89c30",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 3,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Petites commandes Chaîne d'approbation: seuil (dépendant de la personne qui passe la commande ou du risque sur la commande) approbation par un groupe d'approbateurs possible (p.ex CEO+CFO) Critère: achat dans budget ou pas : pas standard DEMO dans BC tableau de bord adapté au profil pour lutilisateur avec les infos pertinentes export facile dans Excel",
+    "chunk_id": "f68a7b2fdb86c1ec",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 4,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Gestion du multi-sourcing, y compris référence fournisseur. Paramétrage du fournisseur préféré Infos de planning : lead-time, stock de sécurité, Minimum Order Quantity, y compris vacances des fournisseurs + transporteurs Catégorisation possible, il s'agira de voir si on peut trouver par “spécialité”, exemple fournisseur de pièces en titane.",
+    "chunk_id": "1aaefd8734a7d4cd",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 5,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "“Purchase quote” = demande d'offre à adresser au fournisseur : possibilité de rentrer les offres fournisseurs, en rentrant le n° de projet (pour pouvoir assurer le lien avec la commande et projet). Même au stade de l'offre (au niveau projet) les devis seront rattachés au projet (qui n'est pas encore validé).",
+    "chunk_id": "33d3c759b3e6ac5c",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 6,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Séquençage des archivages (garder le versioning des devis). Possibilité de rajouter des documents, type spécification (qui devrait être gérée dans Sharepoint?). Possibilité de renseigner une date de demande (donc suivi des demandes d'offres). L'offre peut ensuite être transformée en commande en 1 clic.",
+    "chunk_id": "4b836df818fc3dce",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 7,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Gestion de lincoterm afin d'avoir un suivi des dates d'expédition Info du projet + WP pour gestion des coûts dans le projet",
+    "chunk_id": "38262294f3f7d5b0",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 8,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Réception possible en 1 clic : création d'un Warehouse receipt afin de transmettre l'info au magasin des “choses” à recevoir. Le magasiner va rentrer les infos, y compris livraison partielle. Possibilité de créer un contrôle qualité doc qui résume les choses à contrôler/demande de photos/ n° de lot ou série (si paramétré en tant que suivi par n lot).",
+    "chunk_id": "63926cc8d191719b",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 9,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "La qualité doit valider le processus en rajoutant le doc de qualité. Possibilité de bloquer les livraisons. Les infos de lot sont renseignées. Actuellement, pas de document d’entrée en stock, difficulté pour le chef de projet de se rendre compte si les pièces sont reçues ou si pas encore contrôlées.",
+    "chunk_id": "9527974f1a1c9994",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 10,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Ceci peut permettre d’avoir une zone tampon entre la réception du colis ainsi l”’inspection incoming”. 1 document par n° de série (et éventuellement plusieurs séries) et plsueirs",
+    "chunk_id": "ce3774d297fe418b",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 11,
+      "total_chunks": 13
+    }
+  },
+  {
+    "text": "Gestion des projets, avc des Work-Packages, avec dates / quantités / budget",
+    "chunk_id": "0bb9a01d1cf91073",
+    "metadata": {
+      "source_file": "Achat - 10.09.2025 (1).txt",
+      "chunk_index": 12,
+      "total_chunks": 13
+    }
+  }
+]

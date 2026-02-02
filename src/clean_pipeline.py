@@ -1,9 +1,11 @@
-# src/clean_pipeline.py
+
 """
 Nettoie les dossiers intermédiaires du pipeline RAG et les caches Python.
 Ne supprime PAS 'notes_raw' ni 'templates'.
 """
-
+# ----------------------------
+# src/clean_pipeline.py
+# ----------------------------
 import os
 import shutil
 

@@ -1,42 +1,43 @@
-3. Planification
-3.1. Contexte et Hypothèses
+# -----------------------
+# Template achat
+# -----------------------
+3.	Planification
+3.1.	Contexte et Hypothèses
 
 Décrire le contexte général du processus d’achat du client afin de comprendre son fonctionnement actuel, d’identifier les difficultés rencontrées et de clarifier les attentes vis-à-vis du projet.
 Cette étape doit également préciser les hypothèses retenues, c’est-à-dire les éléments incertains ou dépendants d’autres facteurs (données, outils, organisation, etc.) susceptibles d’influencer la suite du projet.
-
-3.3. Principales règles de gestion
+3.3.	Principales règles de gestion
 Décrire les règles de gestion métier appliquées par le client dans le processus d’achat, ainsi que la manière dont l’ERP ou le futur système peut les prendre en charge ou les automatiser.
 Ces règles définissent le fonctionnement opérationnel concret : validations, imputations, gestion des articles, contrôle qualité, etc.
-
-3.4. Documents et statistiques
+3.4.	Documents et statistiques
 À compléter par Almatech
 
-3.5. Volume des données
+3.5.	Volume des données
 À compléter par Almatech
 
-3.6. Écarts critiques et interfaces
+
+3.6.	Écarts critiques et interfaces 
 Identifier les écarts majeurs entre le processus actuel du client et les bonnes pratiques ou les exigences cibles du projet.
 Repérer également les interfaces nécessaires entre le système cible et les autres applications, services ou départements impactés.
 Ces éléments constituent la base de la liste des écarts à suivre et à clôturer d’ici la fin de la phase d’Analyse.
-4. Traitement d’une livraison directe
 
-4.1. Contexte et Hypothèses
-Décrire la situation actuelle du client concernant le traitement des livraisons directes, les éventuelles difficultés rencontrées et les attentes exprimées.
-Préciser également les hypothèses retenues pour ce processus, notamment les éléments organisationnels ou techniques pouvant influencer son fonctionnement dans l’ERP.
+4.	Traitement d‘une livraison directe
+4.1.	Contexte et Hypothèses
+Décrire la situation actuelle, les points critiques et les attentes client sur ce processus.
+Les hypothèses qui peuvent avoir un impact sur le projet doivent être indiquées.
+4.3.	Principales règles de gestion
+Décrire les principales règles du client et comment l’ERP peut y répondre.
 
-4.3. Principales règles de gestion
-Décrire les règles de gestion appliquées par le client dans le cadre des livraisons directes, ainsi que la manière dont l’ERP doit les prendre en charge.
-Ces règles peuvent inclure : les validations, les spécificités de traitement, la gestion des documents logistiques, ou tout point métier particulier.
+4.4.	Documents et statistiques
+Décrire les documents de l’ERP qui doivent être imprimés durant ce processus ainsi que les états et statistiques métiers attendus.
 
-4.4. Documents et statistiques
-Lister les documents ERP à générer dans le cadre d’une livraison directe (documents logistiques, confirmations, etc.) ainsi que les états ou statistiques nécessaires au suivi du processus.
+4.5.	Volume des données
+Indiquer les volumes des données référentielles ainsi que le nombre de documents par période (jour, semaine, mois ou années).
 
-4.5. Volume des données
-Indiquer les volumes de données concernés : données référentielles, nombre de documents ou transactions générés par période (jour, semaine, mois, année).
+4.6.	Écarts critiques et interfaces 
+Indiquer les écarts critiques et interfaces identifiés durant ces ateliers d’analyse.
+Ces écarts et interfaces doivent être initialisés dans la liste des écarts délivrée qui doit être finie à la fin de la phase d’Analyse.
 
-4.6. Écarts critiques et interfaces
-Identifier les écarts majeurs entre le processus actuel et le modèle cible, ainsi que les interfaces nécessaires avec d’autres applications ou services.
-Ces éléments doivent être intégrés dans la liste des écarts à traiter avant la fin de la phase d’Analyse.
 
 5.	Saisie d’une demande de prix
 5.1.	Contexte et Hypothèses
@@ -160,3 +161,4 @@ Ces écarts et interfaces doivent être initialisés dans la liste des écarts d
 11.1.	Liste d’écarts
 La liste d’écart doit être initialisée et finalisée à la fin de la phase d’analyse.
 Indiquer l’URL où la liste des écarts sera stockée (SharePoint / Teams / DevOps / Autre).
+
